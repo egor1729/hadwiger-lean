@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "HadwigerChallenge.fractionalIlluminationNumber_le_and_eq_iff",
+    "HadwigerChallenge.eventually_worstCaseCoveringNumber_le",
+    "HadwigerChallenge.eventually_worstCaseCoveringNumber_rate"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

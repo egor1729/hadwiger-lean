@@ -1,0 +1,116 @@
+# SPDX-License-Identifier: Apache-2.0
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  metadata:
+    name: Metadata and schema validation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Validate formalization, comparator, and citation metadata
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet pyyaml==6.0.2 jsonschema==4.23.0
+
+          form_sha="99c678e569c7c4c0772db297c5ddd5e4c9b6322e"
+          cff_sha="396f738fb025b1d8acdb02a56ffc923f95dc8999"
+          curl -sSfL \
+            "https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/$form_sha/schema/v0.4.schema.json" \
+            -o /tmp/formalization.schema.json
+          curl -sSfL \
+            "https://raw.githubusercontent.com/citation-file-format/citation-file-format/$cff_sha/schema.json" \
+            -o /tmp/cff.schema.json
+          sha256sum -c <<'CHECKSUMS'
+          25ff6b25ca4511635aff4443cf20480c15e59dddf19591c730950b442ea54fce  /tmp/formalization.schema.json
+          0b8d22140da702d766df318dcff3a91af2f39521298dcf36d76315fd99cc169b  /tmp/cff.schema.json
+          CHECKSUMS
+          python3 scripts/validate-formalization.py \
+            --schema /tmp/formalization.schema.json --citation-schema /tmp/cff.schema.json
+
+  build:
+    name: Lean build, test, lint, and audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          build: true
+          build-args: "Hadwiger Solution --wfail"
+          test: true
+          lint: true
+          axiom-audit: true
+          axiom-audit-root: Hadwiger
+          use-github-cache: false
+
+      - name: Check the module index
+        run: bash scripts/check-module-index.sh
+
+      - name: Check Lean imports
+        run: lake shake --add-public Hadwiger
+
+      - name: Replay the Lean kernel
+        env:
+          LEAN_NUM_THREADS: "2"
+        shell: bash
+        run: |
+          set -euo pipefail
+          for source in Hadwiger/*.lean; do
+            module="${source%.lean}"
+            lake env leanchecker "${module//\//.}"
+          done
+          lake env leanchecker Solution
+
+  comparator:
+    name: Sandboxed comparator and independent kernels
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install pinned elan
+        run: |
+          set -euo pipefail
+          elan_version="v4.4.0"
+          asset_url="https://github.com/leanprover/elan/releases/download/$elan_version/elan-x86_64-unknown-linux-gnu.tar.gz"
+          # Request a fresh release redirect for each workflow attempt.
+          curl -fsSL --retry 4 --retry-all-errors --connect-timeout 15 --max-time 60 --retry-max-time 120 \
+            "$asset_url?ci=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" -o /tmp/elan.tar.gz
+          echo "0e8250aa2be86c7af929ade68db617af9edc8b9ccf6eaf5ece228250d0d032e2  /tmp/elan.tar.gz" |
+            sha256sum -c -
+          mkdir -p /tmp/elan-unpack
+          tar -xzf /tmp/elan.tar.gz -C /tmp/elan-unpack
+          /tmp/elan-unpack/elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Enable the bubblewrap sandbox
+        run: |
+          if ! command -v bwrap >/dev/null 2>&1; then
+            sudo apt-get update -qq || true
+            sudo apt-get install -y -qq bubblewrap
+          fi
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Compare statements with Lean, nanoda, and con-ron
+        run: bash scripts/verify-comparator.sh

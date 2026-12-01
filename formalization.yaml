@@ -1,0 +1,127 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+# SPDX-License-Identifier: Apache-2.0
+version: v0.4
+
+project:
+  name: lean-hadwiger
+  description: >-
+    Lean formalization of the sharp fractional illumination bound and the optimal
+    exponential rate in Hadwiger's covering conjecture.
+  authors: [Yegor Gorodzha]
+  responsible_maintainers: [Yegor Gorodzha]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.MG, math.CO]
+  msc2020: ["52A20", "52C17"]
+
+sources:
+  - title: Fractional illumination and the optimal exponential rate in Hadwiger's covering conjecture
+    authors: [Yegor Gorodzha]
+    id: https://arxiv.org/abs/2609.23913v1
+    type: preprint
+    location: Theorems 1 and 2, and Sections 2–4
+    relationship: formalizes
+    author_endorsement: participated
+  - title: Über zwei Probleme bezüglich konvexer Körper von P. Erdös und von V. L. Klee
+    authors: [Ludwig Danzer, Branko Grünbaum]
+    id: https://doi.org/10.1007/BF01193107
+    type: article
+    relationship: independently-proves
+    note: The formalization proves the full-dimensional equality case for finite antipodal sets.
+
+related_formalizations:
+  - id: https://github.com/egor1729/lean-convex-geometry/commit/0d397978aa3bf621684f19c8bd840a11c25a9a39
+    relationship: builds-on
+    note: >-
+      The pinned dependency supplies the covering and covariogram definitions,
+      supporting hyperplanes, Straszewicz's theorem, polytope facets, and
+      Brunn–Minkowski equality.
+
+status:
+  scope: >-
+    Both main theorems and their supporting arguments are proved. The three
+    deliberate statement placeholders in Challenge.lean are checked against
+    Solution.lean by lake comparator. The counts apply to the proved library
+    and solution declarations.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: HadwigerChallenge.fractionalIlluminationNumber_le_and_eq_iff
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: HadwigerChallenge.eventually_worstCaseCoveringNumber_le
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: HadwigerChallenge.eventually_worstCaseCoveringNumber_rate
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: >-
+        Interactive proof and verification work with Lean, Lake, and the
+        Lean Convex Geometry dependency under maintainer direction.
+
+fidelity:
+  divergences: >-
+    Mathlib's ConvexBody permits empty interior, so the main theorems use an
+    explicit nonempty-interior condition. Theorem 1 is stated for positive
+    ambient dimension. Theorem 2 uses an eventual inequality with a linear
+    remainder of 23d and gives the rate as the eventual bounds 2^d and
+    2^d d^3. The Danzer–Grünbaum equality case used in Proposition 2 is
+    proved in Lean by a packing argument for central symmetry and an
+    induction on facets.
+
+review:
+  status: machine-checked
+  notes: >-
+    CI validates the metadata, builds and lints the proofs, and runs an axiom
+    audit, Lean kernel replay, and a sandboxed comparator with independent
+    kernel checkers.
+
+alignment:
+  namespace: Hadwiger
+  statements:
+    - source: "Section 2, Proposition 1"
+      lean: Hadwiger.exists_coveringMeasure
+      module: Hadwiger.Energy
+      status: proved
+      note: The minimization and first-variation hypotheses are discharged in Hadwiger.Minimization.
+    - source: "Section 3, Lemma 1"
+      lean: Hadwiger.fractionalIlluminationNumber_le_coveringMeasure
+      module: Hadwiger.Illumination
+      status: proved
+    - source: "Section 3, Proposition 2"
+      lean: Hadwiger.isParallelotope_of_minimumOverlapEnergy_eq
+      module: Hadwiger.Rigidity
+      status: proved
+    - source: "Theorem 1"
+      lean: Hadwiger.fractionalIlluminationNumber_le_and_eq_iff
+      module: Hadwiger.Rigidity
+      status: proved
+    - source: "Section 4, Lemma 2"
+      lean: Hadwiger.translativeCoveringNumber_le_greedy
+      module: Hadwiger.Greedy
+      status: proved
+    - source: "Section 4, Proposition 3"
+      lean: Hadwiger.translativeCoveringNumber_le_explicit
+      module: Hadwiger.Covering
+      status: proved
+    - source: "Theorem 2, asymptotic upper bound"
+      lean: Hadwiger.eventually_worstCaseCoveringNumber_le
+      module: Hadwiger.Asymptotics
+      status: proved
+    - source: "Theorem 2, optimal exponential rate"
+      lean: Hadwiger.eventually_worstCaseCoveringNumber_rate
+      module: Hadwiger.Asymptotics
+      status: proved

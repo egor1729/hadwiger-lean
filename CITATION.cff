@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: Apache-2.0
+cff-version: 1.2.0
+title: lean-hadwiger
+message: Cite this software when referring to the Lean formalization.
+type: software
+authors:
+  - family-names: Gorodzha
+    given-names: Yegor
+repository-code: https://github.com/egor1729/hadwiger-lean
+license: Apache-2.0
+keywords: [lean4, mathlib, convex geometry, Hadwiger covering, fractional illumination]
+references:
+  - type: unpublished
+    title: Fractional illumination and the optimal exponential rate in Hadwiger's covering conjecture
+    authors:
+      - family-names: Gorodzha
+        given-names: Yegor
+    year: 2026
+    url: https://arxiv.org/abs/2609.23913v1

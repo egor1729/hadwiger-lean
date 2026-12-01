@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: Apache-2.0
+name = "lean-hadwiger"
+description = "Lean formalization of the sharp fractional illumination bound and the optimal exponential covering rate."
+license = "Apache-2.0"
+licenseFiles = ["LICENSE"]
+defaultTargets = ["Hadwiger"]
+testDriver = "HadwigerTest"
+lintDriver = "batteries/runLinter"
+lintDriverArgs = ["Hadwiger", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+weak.linter.mathlibStandardSet = true
+
+[[require]]
+name = "lean-convex-geometry"
+git = "https://github.com/egor1729/lean-convex-geometry.git"
+rev = "0d397978aa3bf621684f19c8bd840a11c25a9a39"
+
+[[lean_lib]]
+name = "Hadwiger"
+
+[[lean_lib]]
+name = "HadwigerTest"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
