@@ -47,67 +47,13 @@ sources:
     location: "Elem. Math. 12 (1957), 121"
     relationship: background
     note: "Poses the covering conjecture that 2^d smaller homothets always suffice; the formalization proves a bound of order 2^d d log d, not the conjecture."
-  - title: "Überdeckung eines Eibereiches durch Parallelverschiebung seines offenen Kerns"
-    authors: ["F. W. Levi"]
-    id: https://doi.org/10.1007/BF01900507
-    type: paper
-    location: "Arch. Math. (Basel) 6 (1955), 369–370"
-    relationship: background
-    note: "Settles the planar case of the covering problem."
-  - title: "A certain problem about the covering of convex sets with homothetic ones"
-    authors: ["I. C. Gohberg", "A. S. Markus"]
-    type: paper
-    location: "Izv. Mold. Fil. Akad. Nauk SSSR 10 (76) (1960), 87–90 (Russian)"
-    relationship: background
-    note: "Independently poses the homothetic formulation of the conjecture."
-  - title: "A problem on the illumination of the boundary of a convex body"
-    authors: ["V. G. Boltyanski"]
-    type: paper
-    location: "Izv. Mold. Fil. Akad. Nauk SSSR 10 (76) (1960), 77–84 (Russian)"
-    relationship: background
-    note: "Shows that illumination and covering by smaller homothets give the same number."
-  - title: "A note on coverings"
-    authors: ["C. A. Rogers"]
-    id: https://doi.org/10.1112/S0025579300001030
-    type: paper
-    location: "Mathematika 4 (1957), 1–6"
-    relationship: background
-    note: "Rogers' covering theorem, one ingredient of the classical upper bound."
-  - title: "The difference body of a convex body"
-    authors: ["C. A. Rogers", "G. C. Shephard"]
-    id: https://doi.org/10.1007/BF01899997
-    type: paper
-    location: "Arch. Math. (Basel) 8 (1957), 220–233"
-    relationship: background
-    note: "The Rogers–Shephard inequality, the other ingredient of the classical upper bound."
-  - title: "Covering convex bodies by translates of convex bodies"
-    authors: ["C. A. Rogers", "C. Zong"]
-    id: https://doi.org/10.1112/S0025579300012079
-    type: paper
-    location: "Mathematika 44 (1997), 215–218"
-    relationship: background
-    note: "Records the classical bound H(d) = O(4^d √d log d)."
-  - title: "Improved bounds for Hadwiger's covering problem via thin-shell estimates"
-    authors: ["H. Huang", "B. A. Slomka", "T. Tkocz", "B.-H. Vritsiou"]
-    id: https://doi.org/10.4171/JEMS/1132
-    type: paper
-    location: "J. Eur. Math. Soc. 24 (2022), 1431–1448, Theorem 1.1"
-    relationship: background
-    note: "Improves the upper bound to 4^d e^{-c√d}."
   - title: "Towards Hadwiger's conjecture via Bourgain slicing"
     authors: ["M. Campos", "P. van Hintum", "R. Morris", "M. Tiba"]
     id: https://doi.org/10.1093/imrn/rnad198
     type: paper
     location: "Int. Math. Res. Not. IMRN 2024, no. 10, 8282–8295"
     relationship: background
-    note: "Improves the upper bound to 4^d e^{-cd/log d}, and to (4 - ε)^d given a bounded isotropic constant."
-  - title: "Affirmative resolution of Bourgain's slicing problem using Guan's bound"
-    authors: ["B. Klartag", "J. Lehec"]
-    id: https://doi.org/10.1007/s00039-025-00718-w
-    type: paper
-    location: "Geom. Funct. Anal. 35 (2025), 1147–1168, Theorem 1.2"
-    relationship: background
-    note: "With Campos, van Hintum, Morris, and Tiba, gives the previous best bound (4 - ε)^d."
+    note: "Improves the classical bound of order 4^d to 4^d e^{-cd/log d}. Combined with the resolution of Bourgain's slicing problem by Klartag and Lehec (Geom. Funct. Anal. 35 (2025)), it gives (4 - ε)^d, the previous best bound."
   - title: "Fractional illumination of convex bodies"
     authors: ["M. Naszódi"]
     id: https://doi.org/10.55016/ojs/cdm.v4i2.62022
@@ -115,13 +61,6 @@ sources:
     location: "Contrib. Discrete Math. 4 (2009), 83–88, Definition 1, Theorem 2, Corollary 3, and Conjecture 7"
     relationship: background
     note: "Introduces the fractional illumination number, proves the bounds binom(2d, d) in general and 2^d for centrally symmetric bodies, and conjectures 2^d in general. Theorem 1 of the formalization proves this conjecture with its equality case."
-  - title: "On weighted covering numbers and the Levi–Hadwiger conjecture"
-    authors: ["S. Artstein-Avidan", "B. A. Slomka"]
-    id: https://doi.org/10.1007/s11856-015-1213-5
-    type: paper
-    location: "Israel J. Math. 209 (2015), 125–155"
-    relationship: background
-    note: "Characterizes equality in the centrally symmetric case and relates fractional covering to fractional illumination."
 
 related_formalizations:
   - id: https://github.com/egor1729/lean-convex-geometry/commit/0d397978aa3bf621684f19c8bd840a11c25a9a39
