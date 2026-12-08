@@ -11,11 +11,11 @@ The proofs import results from [Lean Convex Geometry](https://github.com/egor172
 
 ```bash
 lake exe cache get
-lake build Hadwiger Solution --wfail
+lake build Hadwiger HadwigerSolution --wfail
 lake test
 lake lint
 ```
 
-On Linux with bubblewrap, `bash scripts/verify-comparator.sh` checks the [main theorem statements](Challenge.lean) against the [completed proofs](Solution.lean). The build and proof checks also run in [GitHub Actions](.github/workflows/ci.yml).
+On Linux with bubblewrap, `bash scripts/verify-comparator.sh` checks the [main theorem statements](HadwigerChallenge.lean) against the [completed proofs](HadwigerSolution.lean). The build and proof checks also run in [GitHub Actions](.github/workflows/ci.yml).
 
 The project is licensed under [Apache 2.0](LICENSE). To cite the formalization, use the [citation file](CITATION.cff).

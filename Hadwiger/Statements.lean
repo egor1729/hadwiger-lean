@@ -12,9 +12,9 @@ public import Mathlib.Tactic.TypeStar
 /-!
 # Definitions for the main statements
 
-These definitions depend only on Mathlib. The comparison targets share them
-with the proof library so that the meanings of the quantities are fixed by a
-single statement surface.
+These definitions depend only on Mathlib. `HadwigerChallenge.lean` restates them
+verbatim, since Palomar compiles the challenge against Mathlib alone, and the
+comparator checks that both copies agree.
 -/
 
 open Set
@@ -54,11 +54,14 @@ noncomputable def fractionalIlluminationNumber (K : ConvexBody E) : ℝ≥0∞ :
 
 end Covering
 
-private noncomputable def coordinates (d : ℕ) :
+/-- The identification of Euclidean space with coordinate space. -/
+@[expose]
+noncomputable def coordinates (d : ℕ) :
     EuclideanSpace ℝ (Fin d) ≃L[ℝ] (Fin d → ℝ) :=
   PiLp.continuousLinearEquiv 2 ℝ (fun _ => ℝ)
 
 /-- The closed coordinate cube of radius one. -/
+@[expose]
 noncomputable def unitCube (d : ℕ) : ConvexBody (EuclideanSpace ℝ (Fin d)) where
   carrier := (coordinates d).symm '' Icc (-1) 1
   convex' := (convex_Icc _ _).linear_image (coordinates d).symm.toLinearMap

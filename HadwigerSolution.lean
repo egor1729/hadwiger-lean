@@ -11,7 +11,8 @@ public import Hadwiger.Rigidity
 /-!
 # Proofs for comparison
 
-Each declaration supplies a proved result from the library to the comparator.
+Each declaration supplies a proved result from the library to the comparator,
+which checks it against the statement in `HadwigerChallenge.lean`.
 -/
 
 open Filter Hadwiger

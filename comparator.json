@@ -1,6 +1,6 @@
 {
-  "challenge_module": "Challenge",
-  "solution_module": "Solution",
+  "challenge_module": "HadwigerChallenge",
+  "solution_module": "HadwigerSolution",
   "theorem_names": [
     "HadwigerChallenge.fractionalIlluminationNumber_le_and_eq_iff",
     "HadwigerChallenge.eventually_worstCaseCoveringNumber_le",
