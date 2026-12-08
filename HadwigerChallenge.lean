@@ -12,7 +12,55 @@ public import Mathlib.Tactic.TypeStar
 /-!
 # Statements for comparison
 
-The two main theorems of the preprint, stated using Lean core and Mathlib alone.
+The two main theorems of Gorodzha, *Fractional illumination and the optimal exponential rate
+in Hadwiger's covering conjecture* (arXiv:2609.23913v1), stated using Lean core and Mathlib alone.
+
+## Background
+
+Hadwiger's covering conjecture (Hadwiger 1957; posed independently in the homothetic form by
+Gohberg and Markus 1960) asks whether every convex body `K ⊆ ℝ^d` can be covered by `2^d`
+translates of a dilate `λK` with `0 < λ < 1`. The cube shows that `2^d` cannot be lowered.
+Levi settled the planar case in 1955. Write `H(d)` for the worst case over convex bodies
+in `ℝ^d`.
+
+Rogers' covering theorem (1957) and the Rogers–Shephard inequality (1957) give the classical
+bound `H(d) = O(4^d √d log d)` (Rogers and Zong 1997). Huang, Slomka, Tkocz, and Vritsiou
+(JEMS 2022) improved this to `4^d e^{-c√d}`. Campos, van Hintum, Morris, and Tiba (IMRN 2024)
+obtained `4^d e^{-cd/log d}`, and their bound in terms of the isotropic constant, together with
+Klartag and Lehec's resolution of Bourgain's slicing problem (GAFA 2025), gives `(4 - ε)^d`.
+All of these bounds are exponentially larger than `2^d`.
+
+By Boltyanski (1960), covering by smaller homothets is equivalent to illumination: a unit
+direction `u` illuminates a boundary point `x` if `x + t u` lies in the interior for some
+`t > 0`. Naszódi (2009) introduced the fractional illumination number, the least total
+weight of finitely many weighted directions such that the directions illuminating each
+boundary point carry weight at least one. He proved that it is at most `binom(2d, d)` in
+general and at most `2^d` for centrally symmetric bodies, and conjectured `2^d` for all
+bodies (Conjecture 7). Artstein-Avidan and Slomka (Israel J. Math. 2015) characterized
+equality in the symmetric case.
+
+## The compared statements
+
+* `fractionalIlluminationNumber_le_and_eq_iff` (Theorem 1): in every positive dimension, a
+  convex body with nonempty interior has fractional illumination number at most `2^d`, with
+  equality exactly for parallelotopes, the invertible affine images of the cube. This is
+  Naszódi's conjecture with its equality case.
+* `eventually_worstCaseCoveringNumber_le` (Theorem 2): for all sufficiently large `d`,
+  `H(d) ≤ 2^d (d log d + d log log d + 23 d)`. The preprint states the remainder as `O(d)`;
+  the formalization fixes the constant 23.
+* `eventually_worstCaseCoveringNumber_rate`: for all sufficiently large `d`,
+  `2^d ≤ H(d) ≤ 2^d d^3`, so `H(d) = 2^{d + O(log d)}`. The lower bound is the cube.
+
+## What is not claimed
+
+Hadwiger's conjecture itself, `H(d) ≤ 2^d` in every dimension, is not proved: Theorem 2
+exceeds `2^d` by a factor of order `d log d`. The results determine the exponential rate of
+`H(d)` and leave the polynomial factor open. The definitions require nonempty interior
+explicitly, since Mathlib's `ConvexBody` permits empty interior. Theorem 1 is stated for
+`d > 0`. The results are those of the preprint; their novelty rests on its literature
+account.
+
+## Definitions
 
 The definitions below are verbatim copies of those in `Hadwiger.Statements`, which the
 proof library uses. The comparator checks that every definition the statements depend on
