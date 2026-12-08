@@ -6,7 +6,7 @@ licenseFiles = ["LICENSE"]
 defaultTargets = ["Hadwiger"]
 testDriver = "HadwigerTest"
 lintDriver = "batteries/runLinter"
-lintDriverArgs = ["Hadwiger", "Solution"]
+lintDriverArgs = ["Hadwiger", "HadwigerSolution"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -27,7 +27,7 @@ name = "Hadwiger"
 name = "HadwigerTest"
 
 [[lean_lib]]
-name = "Challenge"
+name = "HadwigerChallenge"
 
 [[lean_lib]]
-name = "Solution"
+name = "HadwigerSolution"

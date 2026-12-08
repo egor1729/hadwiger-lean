@@ -10,7 +10,9 @@ that JSON Schema cannot express:
    `external_kernels`, and no duplicate `theorem_names`.
 3. Cross-file consistency between `formalization.yaml` `status.main_results`,
    repository files, and `comparator.json`.
-4. The challenge imports only its shared statements and Lean core or Mathlib modules.
+4. The challenge and the statement definitions import only Lean core or Mathlib,
+   as Palomar requires of the challenge's transitive import closure.
+5. Palomar's closed source-type vocabulary and its single result-origin rule.
 """
 from __future__ import annotations
 
@@ -26,6 +28,8 @@ import yaml
 TEMPLATE_RE = re.compile(r"^\s*TEMPLATE(?::|\Z)")
 IMPORT_RE = re.compile(r"^\s*(?:(?:public|meta)\s+)*import\s+(\S+)", re.MULTILINE)
 STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+SOURCE_TYPES = {"paper", "book", "web discussion", "folklore", "original-proof", "other"}
+SOURCE_RELATIONSHIPS = {"formalizes", "adapts", "independently-proves", "background", "other"}
 
 
 def find_template_placeholders(obj: Any, path: str = "$") -> list[str]:
@@ -123,11 +127,11 @@ def validate(root: Path, yaml_path: Path, schema_path: Path | None) -> list[str]
         if compared != set(theorem_names):
             errors.append("formalization.yaml: main_results and comparator theorem_names differ")
 
-    # The shared statements are the only repository dependency of the challenge.
-    for rel, own_imports in (
-        ("Challenge.lean", {"Hadwiger.Statements"}),
-        ("Hadwiger/Statements.lean", set()),
-    ):
+    # Palomar compiles the challenge against Lean core and Mathlib alone, so it may
+    # import no project module. The library's statement definitions, which the
+    # challenge restates verbatim, keep the same restriction.
+    challenge = f"{str(comp.get('challenge_module', '')).replace('.', '/')}.lean"
+    for rel in (challenge, "Hadwiger/Statements.lean"):
         path = root / rel
         if not path.is_file():
             errors.append(f"Missing {rel}")
@@ -135,8 +139,33 @@ def validate(root: Path, yaml_path: Path, schema_path: Path | None) -> list[str]
         for match in IMPORT_RE.finditer(path.read_text(encoding="utf-8")):
             mod = match.group(1)
             prefix = mod.split(".", 1)[0]
-            if mod not in own_imports and prefix not in {"Mathlib", "Init", "Lean", "Std"}:
+            if prefix not in {"Mathlib", "Init", "Lean", "Std"}:
                 errors.append(f"{rel}: disallowed import {mod}")
+
+    # Palomar's source vocabulary is closed and derives one result origin.
+    sources = doc.get("sources", [])
+    if not isinstance(sources, list) or not sources:
+        errors.append("formalization.yaml: sources must be a nonempty list")
+        sources = []
+    relationships = []
+    original = False
+    for i, source in enumerate(sources):
+        if not isinstance(source, dict):
+            errors.append(f"formalization.yaml: sources[{i}] must be a mapping")
+            continue
+        relationships.append(source.get("relationship"))
+        if source.get("relationship") not in SOURCE_RELATIONSHIPS:
+            errors.append(f"formalization.yaml: sources[{i}] has an unknown relationship")
+        if "type" in source and source["type"] not in SOURCE_TYPES:
+            errors.append(
+                f"formalization.yaml: sources[{i}].type must be one of {sorted(SOURCE_TYPES)}"
+            )
+        original = original or source.get("type") == "original-proof"
+    if original:
+        if not all(r in {"background", "other"} for r in relationships):
+            errors.append("formalization.yaml: an original result admits only background or other")
+    elif not any(r in {"formalizes", "adapts", "independently-proves"} for r in relationships):
+        errors.append("formalization.yaml: no source declares the result's origin")
 
     return errors
 

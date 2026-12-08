@@ -19,14 +19,14 @@ sources:
   - title: Fractional illumination and the optimal exponential rate in Hadwiger's covering conjecture
     authors: [Yegor Gorodzha]
     id: https://arxiv.org/abs/2609.23913v1
-    type: preprint
+    type: paper
     location: Theorems 1 and 2, and Sections 2–4
     relationship: formalizes
     author_endorsement: participated
   - title: Über zwei Probleme bezüglich konvexer Körper von P. Erdös und von V. L. Klee
     authors: [Ludwig Danzer, Branko Grünbaum]
     id: https://doi.org/10.1007/BF01193107
-    type: article
+    type: paper
     relationship: independently-proves
     note: The formalization proves the full-dimensional equality case for finite antipodal sets.
 
@@ -41,25 +41,27 @@ related_formalizations:
 status:
   scope: >-
     Both main theorems and their supporting arguments are proved. The three
-    deliberate statement placeholders in Challenge.lean are checked against
-    Solution.lean by lake comparator. The counts apply to the proved library
-    and solution declarations.
+    deliberate statement placeholders in HadwigerChallenge.lean are checked
+    against HadwigerSolution.lean by lake comparator. The challenge imports only
+    Mathlib and restates the statement definitions of Hadwiger.Statements
+    verbatim, so the comparator also checks that the two copies agree. The
+    counts apply to the proved library and solution declarations.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
   main_results:
     - declaration: HadwigerChallenge.fractionalIlluminationNumber_le_and_eq_iff
-      file: Solution.lean
+      file: HadwigerSolution.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: comparator.json
     - declaration: HadwigerChallenge.eventually_worstCaseCoveringNumber_le
-      file: Solution.lean
+      file: HadwigerSolution.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: comparator.json
     - declaration: HadwigerChallenge.eventually_worstCaseCoveringNumber_rate
-      file: Solution.lean
+      file: HadwigerSolution.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: comparator.json

@@ -55,7 +55,7 @@ jobs:
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
         with:
           build: true
-          build-args: "Hadwiger Solution --wfail"
+          build-args: "Hadwiger HadwigerSolution --wfail"
           test: true
           lint: true
           axiom-audit: true
@@ -78,7 +78,7 @@ jobs:
             module="${source%.lean}"
             lake env leanchecker "${module//\//.}"
           done
-          lake env leanchecker Solution
+          lake env leanchecker HadwigerSolution
 
   comparator:
     name: Sandboxed comparator and independent kernels
